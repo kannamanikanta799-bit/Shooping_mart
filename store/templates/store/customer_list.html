@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{message}}</h1>
+<div class="container">
+    <div class="row">
+        <div class="col-12 ">
+            <table class="table">
+                <thead class="table-dark">
+                    <tr>
+                        
+                        
+                        <th>Name</th>
+                        <th>Phone Number</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                        
+                    </tr>
+                </thead>
+                    <tbody>
+                        {% for customer in customers %}
+                        <tr>
+                            
+                            <td><a href="{% url 'customer_details' customer.id %}">{{customer.name}}</a></td>
+                            <td>{{ customer.number }}</td>
+                            <td><a href="{% url 'edit_customer' customer.id %}">Edit</a></td>
+                            <td><a href="{% url 'delete_customer' customer.id %}">Delete</a></td>
+                            
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
